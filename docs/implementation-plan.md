@@ -1,5 +1,7 @@
 # Dividend Tracker engineering review and implementation plan
 
+> Historical audit of the original app. The [browser-first delivery checklist](../TASKS.md) supersedes the proposals below. The [README](../README.md) describes the current implementation.
+
 Reviewed on November 24, 2026 against `main` at `5634f883819724f7a6ae5f7a01abb4114c2c0801`. Local HEAD and GitHub main matched at inspection. All paths below are relative to the repository root. Findings describe this commit. Milestones describe proposed work.
 
 ## Review findings

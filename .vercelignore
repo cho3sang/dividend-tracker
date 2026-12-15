@@ -1,0 +1,26 @@
+# Only a static Vite build is needed. Never upload local data or environments.
+.env*
+.venv/
+*.csv
+*.xlsx
+*.pem
+*.key
+*.log
+.ruff_cache/
+.pytest_cache/
+.coverage*
+**/__pycache__/
+coverage/
+coverage-python/
+playwright-report/
+test-results/
+docs/
+e2e/
+tests/
+backend/
+server.py
+requirements*.txt
+requirements*.in
+render.yaml
+scripts/
+*.md

@@ -1,0 +1,3 @@
+-r requirements.in
+pytest>=8,<10
+pytest-cov>=6,<9

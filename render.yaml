@@ -1,0 +1,15 @@
+# Optional API only. Do not provision this service for the standalone demo.
+services:
+  - type: web
+    name: dividend-tracker-api
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 30 server:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: DATA_PROVIDER
+        value: offline

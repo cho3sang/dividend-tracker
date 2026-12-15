@@ -76,6 +76,22 @@ web_modules/
 
 # dotenv environment variable files
 .env
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.coverage*
+htmlcov/
+coverage-python/
+playwright-report/
+test-results/
+.vercel/
+.lighthouseci/
+*.csv
+*.xlsx
+*.pem
+*.key
+.ruff_cache/
 .env.development.local
 .env.test.local
 .env.production.local
