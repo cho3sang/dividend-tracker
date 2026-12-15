@@ -112,7 +112,7 @@ I test business rules directly with Vitest, then render important workflows with
 
 ### 19. What happens on GitHub, and how would you deploy it?
 
-The [workflow](.github/workflows/ci.yml) defines two jobs. One installs locked npm packages, lints, tests, builds and runs Chromium smoke tests. The other installs pinned Python packages and runs pytest. Coverage is uploaded for inspection. CI checks changes; deployment is separate and requires approval. The frontend builds into static assets for Vercel with no market API configured. The optional Render configuration launches Gunicorn, not the Flask development server. I would only call the app live after checking the public URL signed out.
+The [workflow](.github/workflows/ci.yml) defines two jobs. One installs locked npm packages, lints, tests, builds and runs Chromium smoke tests. The other installs pinned Python packages and runs pytest. Coverage is uploaded for inspection. CI checks changes; deployment is separate and requires approval. The frontend builds into static assets for Vercel with no market API configured. The optional Render configuration launches Gunicorn, not the Flask development server. The [public demo](https://dividend-tracker-pearl.vercel.app/) runs on Vercel Hobby. I verified it signed out and ran the browser journeys against its production URL. The optional Flask service was not published.
 
 ### 20. What would you change to serve thousands of users?
 

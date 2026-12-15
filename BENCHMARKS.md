@@ -2,6 +2,14 @@
 
 Local verification on 15 December 2026, Toronto time. These results describe the standalone production build and a separate, in-process Flask test client. They are not measurements of a public deployment, real users, a brokerage or Yahoo Finance.
 
+## Production smoke test
+
+On 15 December 2026, the [production demo](https://dividend-tracker-pearl.vercel.app/) returned HTTP 200 without authentication. All four browser journeys passed on both desktop and mobile Chromium against this URL. A signed-out check of the five views found ten initial positions, no page errors and no external data requests. These are repeat executions of the tests below, not additional distinct tests. The Lighthouse, bundle and Flask measurements below remain local results.
+
+```sh
+PLAYWRIGHT_BASE_URL=https://dividend-tracker-pearl.vercel.app npm run e2e
+```
+
 ## Environment
 
 - macOS 26.3.1, arm64. Node 25.8.2, npm 11.11.1, Python 3.12.16.

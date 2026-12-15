@@ -1,10 +1,12 @@
 # Dividend Tracker
 
+**[Open the live demo](https://dividend-tracker-pearl.vercel.app/)** · [Dividend calendar](https://dividend-tracker-pearl.vercel.app/#calendar) · [Try the DRIP simulator](https://dividend-tracker-pearl.vercel.app/#projections)
+
 A React and Flask application for exploring dividend income from Canadian and US holdings. Compare CAD and USD values, see which positions drive estimated income and model the effect of reinvesting dividends.
 
-**Try it without an account, API key or backend.** A new browser opens a ten-position demo. The tickers represent real securities; the prices, quantities, exchange rate and calendar events are fictional. No live quote is needed to interact with the demo.
+The public demo opens with ten sample positions. Try changing a share count, switching from CAD to USD or comparing reinvestment with cash payouts. No account or API key is required. The tickers represent real securities; the prices, quantities, exchange rate and calendar events are fictional.
 
-![Dividend Tracker overview with CAD totals, estimated monthly payouts, portfolio allocation and top holdings](docs/images/overview.png)
+[![Dividend Tracker overview with CAD totals, estimated monthly payouts, portfolio allocation and top holdings](docs/images/overview.png)](https://dividend-tracker-pearl.vercel.app/)
 
 [Mobile view](docs/images/mobile.png) · [Holdings](docs/images/holdings.png) · [Dividend calendar](docs/images/calendar.png) · [DRIP comparison](docs/images/projections.png) · [Benchmarks](BENCHMARKS.md) · [Engineering walkthrough](INTERVIEW_PREP.md)
 
@@ -152,15 +154,23 @@ python -m pytest tests --cov=backend --cov-report=term-missing --cov-report=html
 python -m scripts.benchmark
 ```
 
-Activate the Python environment first for the last two commands. Playwright starts its own preview on port 4181. GitHub Actions runs frontend and backend checks on pushes and pull requests and uploads coverage reports. It does not publish the app. See [BENCHMARKS.md](BENCHMARKS.md) for local results, limitations and exact reproduction steps.
+Activate the Python environment first for the last two commands. Playwright starts a preview on port 4181 by default. To run the same four journeys against the deployed site in isolated desktop and mobile browser sessions:
+
+```sh
+PLAYWRIGHT_BASE_URL=https://dividend-tracker-pearl.vercel.app npm run e2e
+```
+
+[GitHub Actions](https://github.com/cho3sang/dividend-tracker/actions/workflows/ci.yml) runs frontend and backend checks on pushes and pull requests and uploads coverage reports. It does not publish the app. See [BENCHMARKS.md](BENCHMARKS.md) for the verification scope, local measurements and reproduction steps.
 
 ## Hosting on a zero-dollar budget
 
-**Frontend first.** [Vercel Hobby](https://vercel.com/docs/plans/hobby) has usage caps and [personal/non-commercial conditions](https://vercel.com/legal/terms). Confirm eligibility before publishing. [Vite deployment](https://vercel.com/docs/frameworks/frontend/vite) uses [vercel.json](vercel.json) to build `dist` with security headers. No service or database is required. A hash such as `/#calendar` survives a refresh without server rewrites.
+**Public deployment.** The [live site](https://dividend-tracker-pearl.vercel.app/) is a standalone Vite build on Vercel Hobby. All five views run without Flask. The site uses bundled sample data or manual entries in this browser. Linked quotes and external history are disabled. The optional Python service is not deployed.
 
-1. Obtain owner approval and run the checks above on the intended branch. Confirm `VITE_API_URL` is unset, including in local environment files. Do not change an existing project's production branch, domains or prior demo.
-2. For a new personal project, use [Vercel CLI login](https://vercel.com/docs/cli) with `npx vercel login`. From this checkout run `npx vercel --prod` **only when ready to publish**. Choose your personal Hobby scope, create a new project using this directory, select Vite, build `npm run build`, output `dist` and no environment variables. Decline paid options. The [first deployment can be production](https://vercel.com/docs/cli/deploy).
-3. Open the returned production URL signed out in a fresh browser. Verify the ten-position demo, edit and reset, reload `/#calendar`, try mobile navigation and confirm no API traffic. Only then add the verified URL to the README and resume.
+[Vercel Hobby](https://vercel.com/docs/plans/hobby) has usage caps and [personal/non-commercial conditions](https://vercel.com/legal/terms). Confirm eligibility before publishing. [Vite deployment](https://vercel.com/docs/frameworks/frontend/vite) uses [vercel.json](vercel.json) to build `dist` with security headers. No service or database is required. A hash such as `/#calendar` survives a refresh without server rewrites.
+
+1. To deploy a separate copy, run the local checks and leave `VITE_API_URL` unset, including in local environment files.
+2. Sign in with `npx vercel login`. Use a personal Hobby scope and a new project. Choose Vite, `npm run build`, `dist` and no environment variables. Run `npx vercel --prod` only when ready to publish. The [first deployment can be production](https://vercel.com/docs/cli/deploy).
+3. Open the production URL signed out. Run the Playwright command above with your own deployment URL. Confirm the ten-position demo, edit and reset, refresh `/#calendar` and check for unexpected data requests.
 
 **Optional API.** [render.yaml](render.yaml) prepares one Gunicorn worker on a [Render Free web service](https://render.com/docs/free) with automatic deploys off and external data disabled. Free services spin down after 15 minutes idle, share a workspace allowance and have ephemeral storage. Do not provision this for the standalone demo. If approved and licensed later, review the [Blueprint](https://render.com/docs/blueprint-spec), set only the exact frontend origin, recheck trusted proxy handling, enable the authorised provider and configure the frontend API base. For a different API origin explicitly allow just that HTTPS origin in `connect-src` in `vercel.json` and rebuild. CORS is a browser policy, not authentication.
 

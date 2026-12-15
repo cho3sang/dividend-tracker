@@ -1,4 +1,12 @@
 # Only a static Vite build is needed. Never upload local data or environments.
+.github/
+dist/
+**/*.test.js
+**/*.test.jsx
+src/test-setup.js
+eslint.config.js
+playwright.config.js
+vitest.config.js
 .env*
 .venv/
 *.csv
